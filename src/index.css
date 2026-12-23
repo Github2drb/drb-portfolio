@@ -1,0 +1,64 @@
+@import 'tailwindcss';
+
+/* Fonts used by the hero and the sections (Latin subsets, self-hosted so the site needs no outside requests) */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  src: url('./assets/fonts/figtree-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/ibm-plex-mono-400-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('./assets/fonts/inter-900-latin.woff2') format('woff2');
+}
+
+/* The hero's palette and type, shared with the sections below it */
+@theme {
+  --color-page: #f6f4f0;
+  --color-ink: #171412;
+  --color-accent: #ff4829;
+  --color-muted: #77716e;
+  --color-paper: #efe9df;
+  --color-line: #ddd6cc;
+
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-page);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-page);
+}
