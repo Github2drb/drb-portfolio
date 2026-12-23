@@ -15,4 +15,5 @@ Every image in this folder appears on the portfolio under **05 / Credentials**, 
 2. Click **Add file**, then **Upload files**, and drag your image in.
 3. Click **Commit changes**.
 
-Render rebuilds the site by itself; the image is live within a few minutes.
+4. Rebuild the site: in Render, open **drb-portfolio**, click **Manual Deploy**, then **Deploy latest commit**.
+   The image is live about a minute later.

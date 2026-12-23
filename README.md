@@ -17,7 +17,7 @@ awards, social links and contact. Lines marked `TODO` still need your input:
 ## Add certificate images
 
 Upload images to the `certificates` folder (on GitHub: open the folder, **Add file > Upload files**, then
-**Commit changes**). They appear in the Credentials section after Render rebuilds. See `certificates/README.md`.
+**Commit changes**). Then in Render open **drb-portfolio** and click **Manual Deploy > Deploy latest commit**; they appear in the Credentials section about a minute later. See `certificates/README.md`.
 
 ## Build it (Windows, macOS or Linux)
 
@@ -29,7 +29,7 @@ Upload images to the `certificates` folder (on GitHub: open the folder, **Add fi
 
 ## Hosting on Render
 
-The site is a free Render static site built from this repository: every push to `main` rebuilds it.
+The site is a free Render static site built from this repository. After a change, rebuild it in Render with **Manual Deploy > Deploy latest commit**.
 
 - Build command: `npm ci && npm run build`
 - Publish directory: `dist`
