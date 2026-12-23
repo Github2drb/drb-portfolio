@@ -1838,7 +1838,7 @@ const HeroSection = () => {
 
         <div className='ea-wrap ea-stage'>
           <m.div ref={canvasRef} className='ea-canvas' style={spotStyle}>
-            <div className='ea-figure'>
+            <div className={cn('ea-figure', !IMAGES.portrait && 'ea-no-portrait')}>
               <div className='ea-layer ea-layer-name ea-layer-base'>
                 <h1 className='ea-name font-ea-display font-black uppercase'>
                   <span className='sr-only'>{`${NAME.first} ${NAME.last}`}</span>
@@ -2414,6 +2414,11 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   align-self: flex-end;
   font-size: 29cqw;
   margin-right: -0.05em;
+}
+
+/* Portfolio: with no portrait yet, the empty paper is left out on small screens */
+.ea-no-portrait::after {
+  display: none !important;
 }
 
 /* The paper the portrait stands on, where the composition's desk sits on a wide screen */
