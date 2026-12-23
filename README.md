@@ -14,6 +14,11 @@ awards, social links and contact. Lines marked `TODO` still need your input:
 - `AWARDS`: add entries and the Awards section appears.
 - `CONTACT`: email and phone appear only if you fill them in.
 
+## Add certificate images
+
+Upload images to the `certificates` folder (on GitHub: open the folder, **Add file > Upload files**, then
+**Commit changes**). They appear in the Credentials section after Render rebuilds. See `certificates/README.md`.
+
 ## Build it (Windows, macOS or Linux)
 
 1. Install Node.js LTS from nodejs.org.

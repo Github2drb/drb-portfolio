@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { ArrowUpRightIcon, AwardIcon, GraduationCapIcon, MapPinIcon, BadgeCheckIcon } from 'lucide-react'
+import { ArrowUpRightIcon, AwardIcon, GraduationCapIcon, MapPinIcon, BadgeCheckIcon, ImageIcon, XIcon } from 'lucide-react'
 
 import Elias from '@/components/ui/elias-author-hero'
 import { cn } from '@/lib/utils'
@@ -22,6 +22,7 @@ import {
   STATS
 } from '@/content'
 import { PORTRAIT_PLACEHOLDER } from '@/portrait-placeholder'
+import { CERTIFICATE_IMAGES } from '@/certificates'
 
 // The review build shows what is still to be filled in; the build you upload hides it
 const SHOW_TODO = import.meta.env.VITE_SHOW_PLACEHOLDERS === '1'
@@ -223,6 +224,78 @@ const CredentialList = ({ icon, heading, items }: {
   </div>
 )
 
+
+/** Certificate images from the certificates folder, as a grid; a click opens one full size */
+const CertificateGallery = () => {
+  const [open, setOpen] = useState< number | null >(null)
+  const dialogRef = useRef< HTMLDialogElement >(null)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    if (open !== null && !dialog.open) dialog.showModal()
+    if (open === null && dialog.open) dialog.close()
+  }, [open])
+
+  if (CERTIFICATE_IMAGES.length === 0) return null
+
+  const shown = open !== null ? CERTIFICATE_IMAGES[open] : null
+
+  return (
+    <div>
+      <h3 className='flex items-center gap-2 font-mono text-[12px] text-ink uppercase'>
+        <ImageIcon className='size-4 text-accent' /> Certificate images
+      </h3>
+      <ul className='mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3'>
+        {CERTIFICATE_IMAGES.map((image, index) => (
+          <li key={image.src}>
+            <button
+              type='button'
+              onClick={() => setOpen(index)}
+              className='group block w-full overflow-hidden rounded-xl border border-line bg-paper/60 text-left transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-accent'
+            >
+              <span className='block aspect-[4/3] overflow-hidden bg-page'>
+                <img
+                  src={image.src}
+                  alt={image.caption}
+                  loading='lazy'
+                  decoding='async'
+                  className='size-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03]'
+                />
+              </span>
+              <span className='block px-3 py-2.5 text-[14px] leading-snug text-ink'>{image.caption}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <dialog
+        ref={dialogRef}
+        onClose={() => setOpen(null)}
+        onClick={event => {
+          if (event.target === event.currentTarget) setOpen(null)
+        }}
+        className='m-auto max-h-[92vh] w-[min(1100px,94vw)] rounded-2xl bg-page p-0 text-ink backdrop:bg-ink/80'
+      >
+        {shown && (
+          <figure className='relative flex flex-col'>
+            <button
+              type='button'
+              onClick={() => setOpen(null)}
+              aria-label='Close'
+              className='absolute top-3 right-3 grid size-10 place-items-center rounded-full bg-ink text-page hover:bg-accent'
+            >
+              <XIcon className='size-5' />
+            </button>
+            <img src={shown.src} alt={shown.caption} className='max-h-[80vh] w-full object-contain p-4' />
+            <figcaption className='border-t border-line px-5 py-3 text-[15px]'>{shown.caption}</figcaption>
+          </figure>
+        )}
+      </dialog>
+    </div>
+  )
+}
+
 const Credentials = () => (
   <Section id='credentials' index='05' label='Credentials' title={<>Learning<br />&amp; awards</>}>
     <div className='space-y-12'>
@@ -231,6 +304,8 @@ const Credentials = () => (
         heading='Certifications'
         items={CERTIFICATIONS.map(c => ({ title: c.name, sub: c.issuer, date: c.date }))}
       />
+
+      <CertificateGallery />
 
       {AWARDS.length > 0 ? (
         <CredentialList
