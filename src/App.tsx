@@ -13,6 +13,7 @@ import {
   EXPERIENCE,
   FEATURED_PROJECTS,
   INTRO,
+  LEARNINGS,
   PERSON,
   PORTRAIT,
   PRINCIPLES,
@@ -296,9 +297,77 @@ const CertificateGallery = () => {
   )
 }
 
+/** Hands-on learning entries, each with an optional short video */
+const Learnings = () => (
+  <div>
+    <h3 className='font-mono text-[12px] text-ink uppercase'>
+      <span className='text-accent'>/</span> Hands-on learning
+    </h3>
+    <div className='mt-4 space-y-5'>
+      {LEARNINGS.map(item => (
+        <article key={item.title} className='overflow-hidden rounded-2xl border border-line bg-paper/60'>
+          {item.video && (
+            <video
+              className='block aspect-video w-full bg-ink'
+              src={item.video.src}
+              poster={item.video.poster}
+              aria-label={item.video.label}
+              controls
+              muted
+              loop
+              playsInline
+              preload='none'
+            />
+          )}
+          <div className='p-6'>
+            {item.video && <p className='mb-3 font-mono text-[12px] text-muted uppercase'>{item.video.caption}</p>}
+            <h4 className='text-[clamp(22px,2.2vw,30px)] leading-tight font-semibold text-ink'>{item.title}</h4>
+            <p className='mt-3 text-[16px] leading-relaxed text-ink/85'>{item.summary}</p>
+            <div className='mt-8 grid gap-x-10 gap-y-9 md:grid-cols-2'>
+              {item.lists.map(list => (
+                <div key={list.heading}>
+                  <h5 className='font-mono text-[12px] text-ink uppercase'>{list.heading}</h5>
+                  <ul className='mt-3 space-y-3'>
+                    {list.points.map(point => (
+                      <li key={point} className='flex gap-3 text-[15px] leading-relaxed text-ink/85'>
+                        <span aria-hidden className='mt-[11px] h-px w-4 shrink-0 bg-accent' />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className='mt-8 flex flex-wrap gap-2'>
+              {item.tags.map(tag => (
+                <Pill key={tag}>{tag}</Pill>
+              ))}
+            </div>
+            {item.source && (
+              <p className='mt-5 text-[13px] text-muted'>
+                System details:{' '}
+                <a
+                  href={item.source.href}
+                  target='_blank'
+                  rel='noreferrer'
+                  className='text-ink underline decoration-accent underline-offset-4 hover:text-accent'
+                >
+                  {item.source.label}
+                </a>
+              </p>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+)
+
 const Credentials = () => (
   <Section id='credentials' index='05' label='Credentials' title={<>Learning<br />&amp; awards</>}>
     <div className='space-y-12'>
+      <Learnings />
+
       <CredentialList
         icon={<BadgeCheckIcon className='size-4 text-accent' />}
         heading='Certifications'

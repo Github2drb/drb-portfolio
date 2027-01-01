@@ -266,3 +266,49 @@ export const EDUCATION = [
 
 /** TODO: your awards and recognitions. Example: { name: 'Best Kaizen award', from: 'Brakes India', year: '2019' } */
 export const AWARDS: { name: string; from: string; year: string }[] = []
+
+/** Hands-on learning, shown first in the Credentials section. Videos and posters live in public/media. */
+export const LEARNINGS: {
+  title: string
+  summary: string
+  video?: { src: string; poster: string; label: string; caption: string }
+  lists: { heading: string; points: string[] }[]
+  tags: string[]
+  source?: { label: string; href: string }
+}[] = [
+  {
+    title: 'AIOI Pick to Bin with a Siemens S7-1200 PLC',
+    summary:
+      'I connected an AIOI Pick to Bin system to a Siemens S7-1200 over TCP/IP, using Claude to develop the communication. The function block lets the PLC guide the operator to the right bin.',
+    video: {
+      src: './media/aioi-pick-to-bin.mp4',
+      poster: './media/aioi-pick-to-bin.jpg',
+      label: 'AIOI unit changing its display value and indicator colour',
+      caption: 'In the clip: display value and indicator colour changing'
+    },
+    lists: [
+      {
+        heading: 'What the function block does',
+        points: [
+          'Changes the value on the LED display',
+          'Changes the indicator',
+          'Opens the flap so the parts can be picked'
+        ]
+      },
+      {
+        heading: 'About the AIOI system',
+        points: [
+          "Only the target bin's shutter opens, which prevents wrong picks",
+          'Power and data share one two-core cable',
+          'Lamps offer seven colours, steady or flashing',
+          'One controller handles up to 5,120 shutter units'
+        ]
+      }
+    ],
+    tags: ['Siemens S7-1200', 'TCP/IP', 'Function block', 'Pick to Bin', 'Poka-yoke', 'Claude'],
+    source: {
+      label: 'AIOI Shutter Assortment System',
+      href: 'https://en.hello-aioi.com/products/digital-picking/sas/'
+    }
+  }
+]
