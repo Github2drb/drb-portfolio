@@ -297,7 +297,7 @@ const CertificateGallery = () => {
   )
 }
 
-/** Hands-on learning entries, each with an optional short video */
+/** Hands-on learning entries, each with an optional short video or photo */
 const Learnings = () => (
   <div>
     <h3 className='font-mono text-[12px] text-ink uppercase'>
@@ -319,8 +319,23 @@ const Learnings = () => (
               preload='none'
             />
           )}
+          {item.image && (
+            <div className='border-b border-line bg-white p-6'>
+              <img
+                src={item.image.src}
+                alt={item.image.alt}
+                width={item.image.width}
+                height={item.image.height}
+                loading='lazy'
+                decoding='async'
+                className='mx-auto'
+              />
+            </div>
+          )}
           <div className='p-6'>
-            {item.video && <p className='mb-3 font-mono text-[12px] text-muted uppercase'>{item.video.caption}</p>}
+            {(item.video ?? item.image) && (
+              <p className='mb-3 font-mono text-[12px] text-muted uppercase'>{(item.video ?? item.image)?.caption}</p>
+            )}
             <h4 className='text-[clamp(22px,2.2vw,30px)] leading-tight font-semibold text-ink'>{item.title}</h4>
             <p className='mt-3 text-[16px] leading-relaxed text-ink/85'>{item.summary}</p>
             <div className='mt-8 grid gap-x-10 gap-y-9 md:grid-cols-2'>
@@ -345,7 +360,7 @@ const Learnings = () => (
             </div>
             {item.source && (
               <p className='mt-5 text-[13px] text-muted'>
-                System details:{' '}
+                Product details:{' '}
                 <a
                   href={item.source.href}
                   target='_blank'

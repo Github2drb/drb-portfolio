@@ -272,6 +272,7 @@ export const LEARNINGS: {
   title: string
   summary: string
   video?: { src: string; poster: string; label: string; caption: string }
+  image?: { src: string; alt: string; width: number; height: number; caption: string }
   lists: { heading: string; points: string[] }[]
   tags: string[]
   source?: { label: string; href: string }
@@ -309,6 +310,43 @@ export const LEARNINGS: {
     source: {
       label: 'AIOI Shutter Assortment System',
       href: 'https://en.hello-aioi.com/products/digital-picking/sas/'
+    }
+  },
+  {
+    title: 'Micro-Epsilon optoCONTROL micrometer with a Siemens S7-1200 PLC',
+    summary:
+      'I connected a Micro-Epsilon optoCONTROL ODC 2700 optical precision micrometer to a Siemens S7-1200 over TCP/IP. I built the function block with the help of Claude, then tested it and implemented it in equipment.',
+    image: {
+      src: './media/micro-epsilon-optocontrol.png',
+      alt: 'optoCONTROL micrometer: a light curtain runs between two housings on a rail, with thin pins in the beam',
+      width: 425,
+      height: 252,
+      caption: 'optoCONTROL optical micrometer. Photo: Micro-Epsilon'
+    },
+    lists: [
+      {
+        heading: 'What the function block does',
+        points: [
+          'Connects to the sensor by IP address and port',
+          'Gives the PLC the measured value in millimetres',
+          'Checks each value against minimum and maximum limits',
+          'Retries after a fault and reports the error code'
+        ]
+      },
+      {
+        heading: 'About the sensor',
+        points: [
+          'Measures diameter, gap, edge and segment without contact',
+          'Reads the shadow a part casts in a light curtain, so shiny and transparent parts work too',
+          'Comes in 10 mm and 40 mm measuring ranges, with 10 nm resolution',
+          'Has its controller built into the receiver, in an IP67 housing'
+        ]
+      }
+    ],
+    tags: ['Siemens S7-1200', 'TCP/IP', 'Function block', 'Micro-Epsilon', 'Precision measurement', 'Claude'],
+    source: {
+      label: 'Micro-Epsilon optoCONTROL 2700 data sheet',
+      href: 'https://www.micro-epsilon.com/fileadmin/download/products/dat--optoCONTROL-2700--en.pdf'
     }
   }
 ]
