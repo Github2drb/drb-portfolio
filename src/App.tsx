@@ -297,7 +297,7 @@ const CertificateGallery = () => {
   )
 }
 
-/** Hands-on learning entries, each with an optional short video or photo */
+/** Hands-on learning entries, each with an optional short video or photos */
 const Learnings = () => (
   <div>
     <h3 className='font-mono text-[12px] text-ink uppercase'>
@@ -319,22 +319,25 @@ const Learnings = () => (
               preload='none'
             />
           )}
-          {item.image && (
-            <div className='border-b border-line bg-white p-6'>
-              <img
-                src={item.image.src}
-                alt={item.image.alt}
-                width={item.image.width}
-                height={item.image.height}
-                loading='lazy'
-                decoding='async'
-                className='mx-auto'
-              />
+          {item.photos && (
+            <div className='grid items-center gap-4 border-b border-line bg-white p-6 sm:grid-cols-2'>
+              {item.photos.images.map(image => (
+                <img
+                  key={image.src}
+                  src={image.src}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  loading='lazy'
+                  decoding='async'
+                  className='mx-auto'
+                />
+              ))}
             </div>
           )}
           <div className='p-6'>
-            {(item.video ?? item.image) && (
-              <p className='mb-3 font-mono text-[12px] text-muted uppercase'>{(item.video ?? item.image)?.caption}</p>
+            {(item.video ?? item.photos) && (
+              <p className='mb-3 font-mono text-[12px] text-muted uppercase'>{(item.video ?? item.photos)?.caption}</p>
             )}
             <h4 className='text-[clamp(22px,2.2vw,30px)] leading-tight font-semibold text-ink'>{item.title}</h4>
             <p className='mt-3 text-[16px] leading-relaxed text-ink/85'>{item.summary}</p>

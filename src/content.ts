@@ -272,7 +272,8 @@ export const LEARNINGS: {
   title: string
   summary: string
   video?: { src: string; poster: string; label: string; caption: string }
-  image?: { src: string; alt: string; width: number; height: number; caption: string }
+  /** One or more pictures, shown side by side (stacked on phones) */
+  photos?: { caption: string; images: { src: string; alt: string; width: number; height: number }[] }
   lists: { heading: string; points: string[] }[]
   tags: string[]
   source?: { label: string; href: string }
@@ -316,12 +317,22 @@ export const LEARNINGS: {
     title: 'Micro-Epsilon optoCONTROL micrometer with a Siemens S7-1200 PLC',
     summary:
       'I connected a Micro-Epsilon optoCONTROL ODC 2700 optical precision micrometer to a Siemens S7-1200 over TCP/IP. I built the function block with the help of Claude, then tested it and implemented it in equipment.',
-    image: {
-      src: './media/micro-epsilon-optocontrol.png',
-      alt: 'optoCONTROL micrometer: a light curtain runs between two housings on a rail, with thin pins in the beam',
-      width: 425,
-      height: 252,
-      caption: 'optoCONTROL optical micrometer. Photo: Micro-Epsilon'
+    photos: {
+      caption: 'The sensor and my function block in the PLC program. Sensor photo: Micro-Epsilon',
+      images: [
+        {
+          src: './media/micro-epsilon-optocontrol.png',
+          alt: 'optoCONTROL micrometer: a light curtain runs between two housings on a rail, with thin pins in the beam',
+          width: 425,
+          height: 252
+        },
+        {
+          src: './media/odc2700-function-block.png',
+          alt: 'Function block FB_ODC2700_Link with its connection settings on the left and its outputs on the right',
+          width: 362,
+          height: 940
+        }
+      ]
     },
     lists: [
       {
@@ -329,7 +340,7 @@ export const LEARNINGS: {
         points: [
           'Connects to the sensor by IP address and port',
           'Gives the PLC the measured value in millimetres',
-          'Checks each value against minimum and maximum limits',
+          'Averages readings and rejects out-of-range values and sudden jumps',
           'Retries after a fault and reports the error code'
         ]
       },
